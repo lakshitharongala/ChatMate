@@ -1,185 +1,214 @@
 
 # 💬 ChatMate – Real-Time Chat Application
 
-ChatMate is a full-stack real-time messaging application designed to enable instant communication through global and private conversations. It provides an interactive messaging experience with online user tracking, typing indicators, persistent chat history, personalized profiles, and account management.
+ChatMate is a full-stack real-time messaging application that enables users to communicate through global and private conversations. It provides JWT-based authentication, persistent chat history, online user tracking, customizable user profiles, and password management.
 
-The application integrates a React frontend with a Spring Boot backend and MySQL database, utilizing WebSocket and STOMP for real-time communication.
+## 🌐 Live Deployment
 
-![Java](https://img.shields.io/badge/Java-17-orange)
-![Spring Boot](https://img.shields.io/badge/Spring_Boot-3.5.3-green)
-![React](https://img.shields.io/badge/React-19-blue)
-![MySQL](https://img.shields.io/badge/MySQL-Database-blue)
-![WebSocket](https://img.shields.io/badge/WebSocket-STOMP-purple)
-![JWT](https://img.shields.io/badge/JWT-Authentication-black)
+| Service | Link |
+|---|---|
+| Live Application | [Launch ChatMate](https://chatmate-frontend-byz2.onrender.com) |
+| Backend Server | [Render Backend](https://chatmate-backend-d7dl.onrender.com) |
+| GitHub Repository | [ChatMate](https://github.com/lakshitharongala/ChatMate) |
 
----
+> The application uses free Render instances. Initial loading may take longer when the services are inactive. Database availability depends on the Railway hosting plan.
 
-## 📌 Project Overview
+## ✨ Features
 
-ChatMate is an interactive communication platform that allows registered users to connect and communicate in real time.
+### Authentication and Security
 
-Users can participate in global conversations, exchange private messages, view online users, access previous conversations, and manage their personal profiles.
+- User registration and login
+- JWT-based authentication
+- Spring Security integration
+- BCrypt password hashing
+- HTTP-only authentication cookies
+- Protected application routes
+- Password change functionality
+- Password strength indicator
+- Password visibility toggle
 
-The project demonstrates full-stack application development, real-time communication, REST API integration, database persistence, user authentication, and account management.
+### Real-Time Messaging
 
----
+- Global chat room
+- Private one-to-one messaging
+- Real-time communication using WebSocket
+- STOMP messaging protocol
+- SockJS integration
+- Online user tracking
+- Typing indicators
+- Emoji support
+- Message timestamps
+- Persistent global and private chat history
 
-## ✨ Key Features
+### User Profile Management
 
-### 💬 Real-Time Chat
+- Profile settings page
+- Editable email address
+- Customizable user bio
+- Profile avatar with initials
+- Bio character counter
+- Public user profile popup
+- Online and offline status
+- Persistent profile information
 
-- Global messaging between registered users.
-- One-to-one private messaging.
-- Instant message delivery using WebSocket and STOMP.
-- Real-time typing indicators.
-- Online user tracking.
-- Interactive emoji picker.
-- Message timestamps.
-- Persistent global and private chat history.
-- Automatic message updates without refreshing the page.
+### User Interface
 
-### 🔐 User Authentication
-
-- User registration and login.
-- JWT-based authentication.
-- BCrypt password hashing.
-- Protected application routes.
-- User logout.
-
-### 👤 Profile Management
-
-- Personalized profile settings.
-- Editable email address.
-- Customizable user bio.
-- Persistent profile information.
-- Public user profile popups.
-- Online and offline status indicators.
-- Avatar-based profile access.
-
-### 🛡️ Account Security
-
-- Change password functionality.
-- Current password verification.
-- Password strength indicator.
-- Password visibility toggle.
-- New password validation.
-- Authenticated API endpoints.
-- Private message access control.
-- Online user email privacy.
-
-### 🗄️ Database Management
-
-- MySQL database integration.
-- Persistent user account information.
-- Global and private message storage.
-- Chat history retrieval.
-- Persistent profile updates.
-- BCrypt-hashed password storage.
-
----
+- Modern dark-themed interface
+- Responsive layout
+- Interactive navigation
+- Online users sidebar
+- User-friendly registration and login forms
+- Profile and security settings
+- Form validation and feedback messages
 
 ## 🛠️ Technology Stack
 
 | Category | Technologies |
 |---|---|
 | Frontend | React.js, JavaScript, HTML5, CSS3 |
-| Backend | Java 17, Spring Boot 3.5.3 |
-| Database | MySQL |
+| Build Tool | Vite |
+| Backend | Java 17, Spring Boot |
 | Security | Spring Security, JWT, BCrypt |
-| ORM | Spring Data JPA, Hibernate |
 | Real-Time Communication | WebSocket, STOMP, SockJS |
-| API Integration | REST APIs, Axios, Fetch API |
-| Routing | React Router |
-| Build Tools | Maven, Vite, npm |
+| Database | MySQL |
+| ORM | Spring Data JPA, Hibernate |
+| API Communication | REST APIs, Axios |
+| Build Management | Maven, npm |
+| Deployment | Docker, Nginx, Render, Railway |
 | Version Control | Git, GitHub |
-| Development Tools | VS Code, MySQL Workbench |
-
----
+| Development Tools | VS Code, Postman |
 
 ## 🏗️ System Architecture
 
 ```mermaid
 flowchart TD
     A[User Browser] --> B[React Frontend]
-    B -->|REST APIs| C[Spring Boot Backend]
-    B <-->|WebSocket and STOMP| C
-    C --> D[Spring Security and JWT]
-    C --> E[Spring Data JPA]
-    E --> F[(MySQL Database)]
+    B --> C[Nginx Reverse Proxy]
+    C -->|REST API| D[Spring Boot Backend]
+    C <-->|WebSocket / STOMP| D
+    D --> E[Spring Security and JWT]
+    D --> F[Spring Data JPA]
+    F --> G[(MySQL Database)]
+
+    subgraph Render
+        B
+        C
+        D
+        E
+        F
+    end
+
+    subgraph Railway
+        G
+    end
 ```
 
-### Architecture Overview
+## 📸 Application Screenshots
 
-- React handles the user interface and client-side interactions.
-- Spring Boot manages application logic and REST API endpoints.
-- WebSocket and STOMP enable instant bidirectional communication.
-- Spring Security and JWT manage authentication and access control.
-- MySQL stores user accounts, profiles, and chat messages.
-- Spring Data JPA and Hibernate manage database operations.
+### Home Page
 
----
+![Home Page](screenshots/MainPage.png)
 
-## ⚡ How ChatMate Works
+### User Registration
 
-1. Users create an account and log in to the application.
-2. The backend authenticates users using JWT.
-3. A WebSocket connection is established for real-time communication.
-4. Users can participate in global conversations or select another user for private messaging.
-5. Messages are processed by the Spring Boot backend and delivered through WebSocket.
-6. Chat messages are stored in MySQL for future retrieval.
-7. Users can view previous conversations, manage profiles, and update account passwords.
+![Registration](screenshots/SignUp.png)
 
----
+### Login Page
+
+![Login Page](screenshots/login-page.png)
+
+### Global Chat
+
+![Global Chat](screenshots/public-chat.png)
+
+### Private Chat
+
+![Private Chat](screenshots/private-chat.png)
+
+### Online Users
+
+![Online Users](screenshots/user-list.png)
+
+### Emoji Picker
+
+![Emoji Picker](screenshots/emoji-picker.png)
+
+### Typing Indicator
+
+![Typing Indicator](screenshots/typing-indicator.png)
 
 ## 📂 Project Structure
 
 ```text
 ChatMate/
+│
 ├── backend/
-│   ├── src/main/java/com/example/realchatapplication/
-│   │   ├── config/
-│   │   ├── controller/
-│   │   ├── dto/
-│   │   ├── jwt/
-│   │   ├── listener/
-│   │   ├── model/
-│   │   ├── repository/
-│   │   └── service/
-│   ├── src/main/resources/
-│   │   └── application.yml
+│   ├── src/
+│   │   ├── main/
+│   │   │   ├── java/
+│   │   │   │   └── com/example/realchatapplication/
+│   │   │   │       ├── config/
+│   │   │   │       ├── controller/
+│   │   │   │       ├── dto/
+│   │   │   │       ├── jwt/
+│   │   │   │       ├── listener/
+│   │   │   │       ├── model/
+│   │   │   │       ├── repository/
+│   │   │   │       └── service/
+│   │   │   └── resources/
+│   │   │       └── application.yml
+│   │   └── test/
+│   ├── Dockerfile
 │   ├── pom.xml
-│   └── Dockerfile
+│   ├── mvnw
+│   └── mvnw.cmd
 │
 ├── frontend/
 │   ├── public/
 │   ├── src/
 │   │   ├── assets/
 │   │   ├── components/
+│   │   │   ├── Navbar.jsx
+│   │   │   ├── ProtectedRoute.jsx
+│   │   │   └── UserProfilePopup.jsx
 │   │   ├── pages/
+│   │   │   ├── MainPage.jsx
+│   │   │   ├── Login.jsx
+│   │   │   ├── Signup.jsx
+│   │   │   ├── ChatArea.jsx
+│   │   │   ├── PrivateChat.jsx
+│   │   │   ├── ProfileSettings.jsx
+│   │   │   └── SecuritySettings.jsx
 │   │   ├── services/
+│   │   │   └── authService.js
 │   │   ├── styles/
 │   │   ├── App.jsx
 │   │   └── main.jsx
+│   ├── Dockerfile
+│   ├── Dockerfile.dev
+│   ├── nginx.conf
+│   ├── docker-compose.yml
 │   ├── package.json
 │   └── vite.config.js
 │
+├── screenshots/
 ├── .gitignore
 └── ReadMe.md
 ```
 
----
+## ⚙️ Prerequisites
 
-## ⚙️ Installation and Setup
+Before running the application locally, install:
 
-### Prerequisites
-
-Ensure the following software is installed:
-
-- Java JDK 17
-- Node.js 20.19+ or 22.12+
+- Java Development Kit (JDK) 17
+- Node.js 22
 - npm
 - MySQL Server
 - Git
+- Maven or the included Maven Wrapper
+- VS Code or IntelliJ IDEA
+
+## 🚀 Local Installation and Setup
 
 ### 1. Clone the Repository
 
@@ -188,41 +217,36 @@ git clone https://github.com/lakshitharongala/ChatMate.git
 cd ChatMate
 ```
 
-### 2. Configure MySQL Database
+### 2. Create the MySQL Database
 
-Open MySQL Workbench or the MySQL command-line client and execute:
+Open MySQL and execute:
 
 ```sql
-CREATE DATABASE chatmate;
+CREATE DATABASE IF NOT EXISTS chatmate;
 ```
 
-Hibernate automatically creates and updates the required database tables.
+Spring Boot automatically creates the required database tables through Hibernate.
 
-### 3. Configure Backend
+### 3. Configure Backend Environment Variables
 
-Open a PowerShell terminal and navigate to the backend directory:
+Navigate to the backend directory:
 
-```powershell
+```bash
 cd backend
 ```
 
-Configure the environment variables:
+For Windows PowerShell:
 
 ```powershell
 $env:DATABASE_URL="jdbc:mysql://localhost:3306/chatmate"
-
 $env:DATABASE_USER="root"
-
 $env:DATABASE_PASSWORD=Read-Host "Enter MySQL password"
-
 $env:JWT_SECRET=([guid]::NewGuid().ToString("N")+[guid]::NewGuid().ToString("N"))
-
 $env:FRONTEND_URLS="http://localhost:5173"
-
 $env:SERVER_PORT="8086"
 ```
 
-Start the Spring Boot backend:
+### 4. Start the Backend
 
 ```powershell
 .\mvnw.cmd spring-boot:run
@@ -234,23 +258,23 @@ Backend URL:
 http://localhost:8086
 ```
 
-### 4. Configure Frontend
+### 5. Configure the Frontend
 
-Open another terminal from the project root:
+Open a new terminal and navigate to the frontend directory.
 
 ```bash
 cd frontend
 npm ci
 ```
 
-Create a `.env.local` file inside the frontend directory:
+Create a `.env.local` file inside the frontend directory.
 
 ```env
 VITE_API_URL=http://localhost:8086
 VITE_WS_URL=http://localhost:8086/ws
 ```
 
-Start the React application:
+### 6. Start the Frontend
 
 ```bash
 npm run dev -- --port 5173 --strictPort
@@ -262,45 +286,41 @@ Open the application in your browser:
 http://localhost:5173
 ```
 
----
+## 🔐 Environment Variables
 
-## 🔑 Environment Variables
-
-### Backend Configuration
+### Backend
 
 | Variable | Description |
 |---|---|
 | DATABASE_URL | MySQL JDBC connection URL |
 | DATABASE_USER | Database username |
 | DATABASE_PASSWORD | Database password |
-| JWT_SECRET | JWT signing secret |
+| JWT_SECRET | Secret used for JWT signing |
 | FRONTEND_URLS | Allowed frontend origins |
-| SERVER_PORT | Backend server port |
+| SERVER_PORT | Backend application port |
 
-### Frontend Configuration
+### Frontend
 
 | Variable | Description |
 |---|---|
-| VITE_API_URL | Backend REST API URL |
+| VITE_API_URL | Backend REST API base URL |
 | VITE_WS_URL | WebSocket connection endpoint |
 
-Sensitive credentials are managed through environment variables and should never be committed to the repository.
+Never commit database passwords, JWT secrets, or private environment files to GitHub.
 
----
-
-## 🔗 REST API Endpoints
+## 📡 REST API Endpoints
 
 ### Authentication
 
 | Method | Endpoint | Description |
 |---|---|---|
 | POST | /auth/signup | Register a new user |
-| POST | /auth/login | Authenticate user |
-| POST | /auth/logout | Logout user |
-| GET | /auth/getcurrentuser | Retrieve current user |
+| POST | /auth/login | Authenticate a user |
+| POST | /auth/logout | Log out the current user |
+| GET | /auth/getcurrentuser | Retrieve authenticated user |
 | GET | /auth/getonlineusers | Retrieve online users |
 
-### Chat and Messaging
+### Messaging
 
 | Method | Endpoint | Description |
 |---|---|---|
@@ -311,129 +331,193 @@ Sensitive credentials are managed through environment variables and should never
 
 | Method | Endpoint | Description |
 |---|---|---|
-| GET | /api/profile | Retrieve personal profile |
+| GET | /api/profile | Retrieve current user profile |
 | PUT | /api/profile | Update email and bio |
 | GET | /api/profile/{username} | Retrieve public user profile |
 
-### Account Security
+### Security
 
 | Method | Endpoint | Description |
 |---|---|---|
 | PUT | /api/security/change-password | Change account password |
 
----
+## 🔄 WebSocket Configuration
 
-## 📡 WebSocket Communication
+WebSocket endpoint:
 
-ChatMate uses WebSocket and STOMP to establish real-time communication between the frontend and backend.
+```text
+/ws
+```
 
-| Destination | Description |
+### Application Destinations
+
+| Destination | Purpose |
 |---|---|
-| /ws | WebSocket connection endpoint |
 | /app/chat.addUser | Register user presence |
 | /app/chat.sendMessage | Send global messages |
 | /app/chat.sendPrivateMessage | Send private messages |
-| /topic/public | Receive global chat events |
+
+### Subscription Destinations
+
+| Destination | Purpose |
+|---|---|
+| /topic/public | Receive global messages |
 | /user/queue/private | Receive private messages |
-
-This architecture enables users to send and receive messages instantly without repeatedly refreshing the application.
-
----
 
 ## 🗄️ Database Design
 
+The application uses MySQL to store user information and chat messages.
+
 ### Users Table
 
-Stores registered user account and profile information.
+Stores:
 
-| Field | Description |
-|---|---|
-| User ID | Unique user identifier |
-| Username | Registered username |
-| Email | User email address |
-| Password | BCrypt-hashed password |
-| Bio | Personal profile description |
-| Online Status | User presence status |
+- User ID
+- Username
+- Email address
+- Encrypted password hash
+- User bio
 
 ### Chat Messages Table
 
-Stores global and private chat messages.
+Stores:
 
-| Field | Description |
-|---|---|
-| Message ID | Unique message identifier |
-| Sender | Message sender |
-| Recipient | Private message recipient |
-| Content | Message content |
-| Message Type | Type of chat event |
-| Timestamp | Message creation time |
-| Color | User display color |
+- Message ID
+- Sender
+- Recipient
+- Message content
+- Message type
+- Message color
+- Message timestamp
+
+## ☁️ Cloud Deployment
+
+ChatMate is deployed using Render and Railway with Docker-based deployment configurations.
+
+### Frontend Deployment – Render
+
+- React production build
+- Docker multi-stage build
+- Nginx web server
+- Reverse proxy for REST APIs
+- WebSocket proxy configuration
+- Same-origin authentication support
+- Client-side routing support
+
+Live frontend:
+
+https://chatmate-frontend-byz2.onrender.com
+
+### Backend Deployment – Render
+
+- Spring Boot application
+- Java 17 runtime
+- Maven-based build
+- Docker container
+- Environment-based configuration
+- REST API and WebSocket services
+
+Live backend:
+
+https://chatmate-backend-d7dl.onrender.com
+
+### Database Deployment – Railway
+
+- Cloud-hosted MySQL database
+- Dedicated ChatMate database
+- Database-specific user permissions
+- Environment-based database credentials
+- Persistent user and message storage
+- TLS-required database connection configuration
+
+### Deployment Architecture
+
+```mermaid
+flowchart LR
+    A[User] -->|HTTPS| B[Render Frontend]
+    B --> C[Nginx Reverse Proxy]
+    C <-->|HTTPS and WebSocket| D[Render Backend]
+    D <-->|JDBC with TLS required| E[(Railway MySQL)]
+```
+
+## 🔧 Enhancements and Improvements
+
+The application has been customized and enhanced with the following improvements:
+
+- Profile settings with editable email and bio
+- Password management with current password verification
+- Password strength and visibility controls
+- Public user profile popup
+- Persistent global chat history
+- Improved private message history retrieval
+- Resolution of duplicate message issues
+- Authentication error fixes
+- WebSocket connection improvements
+- User-specific private message delivery
+- Restricted private chat history access
+- Improved online user data privacy
+- Environment-based application configuration
+- Docker-based cloud deployment
+- Nginx reverse proxy integration
+
+## 🧪 Application Testing
+
+The application has been tested for:
+
+- User registration and login
+- Global messaging
+- Private messaging
+- Online user tracking
+- Global chat history
+- Profile bio updates
+- Password change functionality
+- Public profile popup
+- Backend compilation
+- Frontend production build
+- Frontend and backend cloud deployment
+- Live registration and authentication
+- Live real-time messaging
+
+Local and cloud testing have been performed. Additional production security testing is recommended before unrestricted public use.
+
+## 🎯 Project Highlights
+
+- Full-stack application using React and Spring Boot
+- Real-time bidirectional communication
+- REST API integration
+- JWT-based authentication
+- Persistent MySQL database storage
+- User profile and password management
+- Docker-based deployment
+- Cloud-hosted frontend and backend
+- Nginx reverse proxy architecture
+- Publicly accessible live demonstration
+
+## 🔮 Future Enhancements
+
+- File and image sharing
+- Group chat rooms
+- Message search
+- Message read receipts
+- Push notifications
+- Profile picture uploads
+- Voice and video calling
+
+## 👩‍💻 Maintainer
+
+**Lakshitha Rongala**
+
+GitHub: [lakshitharongala](https://github.com/lakshitharongala)
+
+## 📄 License
+
+This project is based on an existing MIT-licensed ChatMate application.
+
+Original project:
+https://github.com/SAdhikary2/ChatMate-A-Real-Time-Chat-Application
+
+The original copyright and MIT permission notice must be retained in accordance with the original license.
 
 ---
 
-## 🧪 Testing and Validation
-
-The following functionality has been manually tested during local development:
-
-- User registration and login.
-- Global chat communication.
-- One-to-one private messaging.
-- Real-time message delivery.
-- Online user tracking.
-- Persistent chat history.
-- Personal profile retrieval.
-- Bio updates and persistence.
-- Password change functionality.
-- Login using an updated password.
-- Public user profile popups.
-- Frontend and backend integration.
-- MySQL database connectivity.
-
----
-
-## 📚 Learning Outcomes
-
-Through this project, I strengthened my understanding of:
-
-- Full-stack web application development.
-- React component-based architecture.
-- Java and Spring Boot development.
-- REST API design and integration.
-- Real-time WebSocket communication.
-- STOMP-based messaging.
-- Spring Security and JWT authentication.
-- MySQL database management.
-- Spring Data JPA and Hibernate.
-- Application debugging and exception handling.
-- Frontend and backend integration.
-- Application testing and validation.
-- Git and GitHub version control.
-- Environment-based configuration.
-
----
-
-## 🌐 Project Links
-
-### GitHub Repository
-
-https://github.com/lakshitharongala/ChatMate
-
-### Live Demo
-
-Deployment pending.
-
----
-
-## 👩‍💻 Project Contributor
-
-### Lakshitha Rongala
-
-Modified and Enhanced by Lakshitha Rongala.
-
-Full-Stack Development | Real-Time Communication | Application Integration | Feature Enhancements | Debugging | Testing
-
-**GitHub:** https://github.com/lakshitharongala
-
----
-
-⭐ If you find this project useful, consider giving it a star!
+⭐ If you find this project useful, consider giving the repository a star.
