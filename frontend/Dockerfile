@@ -1,6 +1,9 @@
-FROM node:20
+# Frontend Dockerfile
 
-WORKDIR /src
+# Build stage
+FROM node:22-alpine AS build
+
+WORKDIR /app
 
 COPY package*.json ./
 
@@ -8,14 +11,24 @@ RUN npm ci
 
 COPY . .
 
-# Build the application 
+# Production environment configuration
+ENV VITE_API_URL=""
+ENV VITE_WS_URL="/ws"
+
+# Build React application
 RUN npm run build
 
-# Install serve to serve static files
-RUN npm install -g serve
+# Runtime stage
+FROM nginx:alpine
 
-# Expose port 5173 to match Vite's convention
-EXPOSE 5173
+# Copy production build
+COPY --from=build /app/dist /usr/share/nginx/html
 
-# Serve the built application on port 5173
-CMD ["serve", "-s", "dist", "-l", "5173"]
+# Configure reverse proxy
+COPY nginx.conf /etc/nginx/conf.d/default.conf
+
+# Expose Render port
+EXPOSE 10000
+
+# Start Nginx
+CMD ["nginx", "-g", "daemon off;"]
