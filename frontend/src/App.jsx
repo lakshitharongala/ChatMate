@@ -5,6 +5,8 @@ import Login from "./pages/Login";
 import Signup from "./pages/Signup";
 import ProtectedRoute from './components/ProtectedRoute';
 import Chat from "./pages/ChatArea.jsx";
+import ProfileSettings from "./pages/ProfileSettings.jsx";
+import SecuritySettings from "./pages/SecuritySettings.jsx";
 
 function App() {
     return (
@@ -15,15 +17,30 @@ function App() {
                     <Route path="/" element={<MainPage/>} />
                     <Route path="/login" element={<Login/>} />
                     <Route path="/signup" element={<Signup/>} />
+
                     <Route path="/chatarea" element={
                         <ProtectedRoute>
                             <Chat/>
                         </ProtectedRoute>
                     }/>
+
+                    <Route path="/profile" element={
+                        <ProtectedRoute>
+                            <ProfileSettings/>
+                        </ProtectedRoute>
+                    }/>
+
+                    <Route path="/security" element={
+                        <ProtectedRoute>
+                            <SecuritySettings/>
+                        </ProtectedRoute>
+                    }/>
+
                     <Route path="*" element={<Navigate to="/" replace />} />
                 </Routes>
             </div>
         </Router>
     );
 }
+
 export default App;

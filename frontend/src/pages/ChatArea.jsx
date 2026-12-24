@@ -4,6 +4,7 @@ import SockJS from 'sockjs-client';
 import { Stomp } from '@stomp/stompjs';
 import { authService } from '../services/authService';
 import PrivateChat from './PrivateChat';
+import UserProfilePopup from '../components/UserProfilePopup';
 import '../styles/ChatArea.css';
 
 const ChatArea = () => {
@@ -18,6 +19,7 @@ const ChatArea = () => {
     }, [currentUser, navigate]);
 
     const [messages, setMessages] = useState([]);
+    const [selectedProfile, setSelectedProfile] = useState(null);
     const [message, setMessage] = useState('');
     const [onlineUsers, setOnlineUsers] = useState(new Set());
     const [showEmojiPicker, setShowEmojiPicker] = useState(false);
@@ -284,9 +286,25 @@ const ChatArea = () => {
                             className={`user-item ${user === username ? 'current-user' : ''}`}
                             onClick={() => openPrivateChat(user)}
                         >
-                            <div className="user-avatar" style={{ backgroundColor: user === username ? userColor : '#007bff' }}>
-                                {user.charAt(0).toUpperCase()}
-                            </div>
+                            {user === username ? (
+                                <div className="user-avatar" style={{ backgroundColor: userColor }}>
+                                    {user.charAt(0).toUpperCase()}
+                                </div>
+                            ) : (
+                                <button
+                                    type="button"
+                                    className="user-avatar cm-clickable-avatar"
+                                    style={{ backgroundColor: '#007bff' }}
+                                    title={`View ${user}'s profile`}
+                                    aria-label={`View ${user}'s profile`}
+                                    onClick={event => {
+                                        event.stopPropagation();
+                                        setSelectedProfile(user);
+                                    }}
+                                >
+                                    {user.charAt(0).toUpperCase()}
+                                </button>
+                            )}
                             <span>{user}</span>
                             {user === username && <span className="you-label">(You)</span>}
                             {unreadMessages.has(user) && (
@@ -372,6 +390,13 @@ const ChatArea = () => {
                     </form>
                 </div>
             </div>
+
+            {selectedProfile && (
+                <UserProfilePopup
+                    username={selectedProfile}
+                    onClose={() => setSelectedProfile(null)}
+                />
+            )}
 
             {Array.from(privateChats.keys()).map(otherUser => (
                 <PrivateChat

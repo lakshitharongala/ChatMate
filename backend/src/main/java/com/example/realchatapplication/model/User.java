@@ -20,6 +20,9 @@ public class User {
 
     @Column(nullable = false, unique = true)
     private String email;
+
+    @Column(length = 150)
+    private String bio;
     @Column(nullable = false, name = "is_online")
     private boolean isOnline;
 }
